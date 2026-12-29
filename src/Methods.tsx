@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { Europe, Sources } from "./Evidence";
 type References = {
   coverage: string[][];
   lead: string[][];
@@ -10,23 +10,8 @@ type References = {
 };
 const repo = "https://github.com/Aarush2099/solhelm";
 export function Methods({ d }: { d: Record<string, any> }) {
-  const [c, set] = useState<References>(),
-    [failed, fail] = useState(false);
-  useEffect(() => {
-    fetch("/data/citations.json")
-      .then((r) => r.json())
-      .then(set)
-      .catch(() => fail(true));
-  }, []);
-  if (!c)
-    return (
-      <p>
-        {failed
-          ? "Validation references unavailable. Reload to retry."
-          : "Loading validation references…"}
-      </p>
-    );
-  const v = d.provenance;
+  const c: References = d.evidence;
+  const v = { ...d.provenance, ...d.evidence.counts };
   return (
     <div className="methods">
       <div className="grid two">
@@ -80,7 +65,7 @@ export function Methods({ d }: { d: Record<string, any> }) {
                     solar-wind speed completeness.
                   </p>
                   <p className="note">
-                    OpenTimestamps block {c.ots[0]} followed the first download
+                    OpenTimestamps block {c.ots[0]} followed the first post-registration bridge download
                     by {c.ots[1]}m {c.ots[2]}s. The receipt confirms the digest
                     but cannot independently prove pre-download timing.
                   </p>
@@ -110,6 +95,8 @@ export function Methods({ d }: { d: Record<string, any> }) {
           );
         })}
       </div>
+      <Europe d={d} full />
+      <Sources d={d} />
       <article className="downloads">
         <div className="row">
           <h3>Research record</h3>

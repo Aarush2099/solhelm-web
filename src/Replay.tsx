@@ -1,4 +1,4 @@
-﻿import { memo, useState, useEffect, useMemo } from "react";
+import { memo, useState, useEffect, useMemo } from "react";
 type Row = Record<string, any>;
 type Series = (number | null)[][];
 const colors = ["#1b365d", "#2563eb", "#b45309", "#0f766e"];
@@ -270,7 +270,7 @@ function MapView({ r, p, time }: Row) {
   );
 }
 const Network = () => memo(MapView);
-function Player({ p, d, r }: Row) {
+function Player({ p, d, r, guided }: Row) {
   const MapPanel = useMemo(Network, []);
   const base = Date.parse(p.start_utc),
     peak = useMemo(
@@ -295,7 +295,7 @@ function Player({ p, d, r }: Row) {
     last = full
       ? p.minutes.length - 1
       : Math.min(first + 390, p.minutes.length - 1);
-  const [i, set] = useState(first),
+  const [i, set] = useState(guided ? peak : first),
     [play, run] = useState(false),
     [speed, rate] = useState(15);
   const data = useMemo(
@@ -492,10 +492,10 @@ function Player({ p, d, r }: Row) {
     </>
   );
 }
-export default function Replay({ r, d }: Row) {
+export default function Replay({ r, d, guided }: Row) {
   const [id, set] = useState(0);
   return (
-    <div className="player">
+    <div id="replay" className="player">
       <div className="choices">
         {r.presets.map((p: Row, i: number) => (
           <button key={i} aria-pressed={i === id} onClick={() => set(i)}>
@@ -503,7 +503,13 @@ export default function Replay({ r, d }: Row) {
           </button>
         ))}
       </div>
-      <Player key={id} p={r.presets[id]} r={r} d={d} />
+      <Player
+        guided={guided && id === 0}
+        key={id}
+        p={r.presets[id]}
+        r={r}
+        d={d}
+      />
     </div>
   );
 }

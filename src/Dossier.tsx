@@ -1,4 +1,5 @@
-﻿import { useState } from "react";
+import { Europe } from "./Evidence";
+import { useState } from "react";
 type Row = Record<string, any>;
 const fmt = (x: number, n = 2) => x.toFixed(n),
   delta = (x: number) => (x > 0 ? "+" : "") + fmt(x);
@@ -282,7 +283,7 @@ export function Dossier({ d }: { d: Row }) {
     );
   return (
     <>
-      <div className="grid four kpi">
+      <div id="exposure" className="grid four kpi">
         <article>
           <small>Peak directional stress</small>
           <strong>
@@ -357,7 +358,7 @@ export function Dossier({ d }: { d: Row }) {
         </article>
         <Ranking {...{ d, buses, fleet }} />
       </div>
-      <section>
+      <section id="mitigation">
         <h2>Mitigation verification</h2>
         <article>
           <table>
@@ -561,6 +562,7 @@ export function Dossier({ d }: { d: Row }) {
           </p>
         </article>
       </div>
+      <Europe d={d} />
       <article className="row downloads">
         Oasis LMF-inspired illustrative schema{" "}
         {["exposure", "hazard_footprint"].map((f) => (

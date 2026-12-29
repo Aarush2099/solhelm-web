@@ -6,7 +6,8 @@
     "build": "tsc --noEmit && vite build",
     "dev": "vite",
     "preview": "vite preview",
-    "verify": "node verify.mjs"
+    "verify": "node scripts/verify_bundle.mjs",
+    "smoke": "playwright test"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^6.0.1",
@@ -16,8 +17,10 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "csv-parse": "^6.2.1",
     "prettier": "^3.10.3",
     "typescript": "^5.9.3",
     "vite": "^7.3.8"

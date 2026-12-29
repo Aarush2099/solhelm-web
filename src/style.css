@@ -621,3 +621,122 @@ footer {
     display: none;
   }
 }
+header .row {
+  gap: 3vw;
+}
+header .row > button:first-of-type {
+  margin-left: auto;
+}
+.tour {
+  position: sticky;
+  top: 34px;
+  z-index: 4;
+  background: #fff;
+  padding: 12px 4%;
+  border-bottom: 2px solid var(--navy);
+}
+.tour span {
+  flex: 1;
+}
+.tour b {
+  color: var(--teal);
+}
+button:disabled {
+  opacity: 0.45;
+}
+#exposure,
+#mitigation,
+#europe,
+#replay {
+  scroll-margin-top: 122px;
+}
+.stop0 #exposure,
+.stop0 .section + .two,
+.stop1 #mitigation,
+.stop2 #europe,
+.stop3 #replay {
+  outline: 2px solid var(--teal);
+  outline-offset: 5px;
+}
+#europe,
+.methods > article,
+.printBtn {
+  margin-top: 24px;
+}
+#europe code,
+.methods code {
+  font: 12px var(--mono);
+  color: var(--teal);
+  overflow-wrap: anywhere;
+}
+.methods details {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.brief,
+.reading .interactive {
+  display: none;
+}
+.reading .brief {
+  display: block;
+  max-width: 935px;
+  margin: 24px auto;
+}
+.brief article {
+  padding: 5%;
+  margin-bottom: 24px;
+  border-top: 4px solid var(--navy);
+}
+.brief h1 {
+  margin: 16px 0;
+  font-size: 38px;
+}
+.brief h3 {
+  margin-top: 22px;
+}
+.brief a {
+  overflow-wrap: anywhere;
+}
+@media print {
+  body {
+    zoom: 1;
+  }
+  .notice,
+  .tour,
+  .interactive {
+    display: none !important;
+  }
+  main.wrap .brief {
+    display: block;
+    margin: 0;
+    max-width: none;
+  }
+  .brief article {
+    padding: 4mm 1mm;
+    margin: 0;
+    border: none;
+    border-top: 3px solid var(--navy);
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+  .brief article + article {
+    break-before: page;
+  }
+  .brief a,
+  .brief footer {
+    font-size: 9pt;
+  }
+  .brief h1 {
+    font-size: 24pt;
+  }
+  .brief h3 {
+    font-size: 15pt;
+    margin-top: 5mm;
+  }
+  .brief p {
+    margin: 2mm 0;
+  }
+  .brief table {
+    margin-top: 3mm;
+  }
+}

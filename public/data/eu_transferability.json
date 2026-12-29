@@ -1,0 +1,103 @@
+{
+  "disclaimer": "Illustrative research extension on synthetic case24_ieee_rts — not actuarial pricing or operational guidance.",
+  "profiles": [
+    {
+      "name": "Shield",
+      "cell": 25,
+      "region": "Fennoscandian shield",
+      "page": 5,
+      "layers": [
+        [
+          30,
+          5000
+        ],
+        [
+          null,
+          20
+        ]
+      ],
+      "peak_vkm": 0.560159,
+      "utc": "2024-05-11T02:05:00+00:00",
+      "minutes": 5460,
+      "uniform": {
+        "ratio": 0.072033,
+        "pearson": 0.959785
+      },
+      "quebec": {
+        "ratio": 0.374374,
+        "pearson": 0.967638
+      },
+      "unblocked": {
+        "peak_a_ph": 7.726798,
+        "min_pu": 0.94903819,
+        "nc": 0
+      },
+      "scheduled": {
+        "peak_a_ph": 4.388407,
+        "min_pu": 0.95034561,
+        "nc": 0
+      }
+    },
+    {
+      "name": "Basin",
+      "cell": 3,
+      "region": "Pannonian Basin",
+      "page": 2,
+      "layers": [
+        [
+          3,
+          5
+        ],
+        [
+          57,
+          1000
+        ],
+        [
+          null,
+          10
+        ]
+      ],
+      "peak_vkm": 0.502814,
+      "utc": "2024-05-11T02:06:00+00:00",
+      "minutes": 5460,
+      "uniform": {
+        "ratio": 0.064659,
+        "pearson": 0.963272
+      },
+      "quebec": {
+        "ratio": 0.336048,
+        "pearson": 0.97988
+      },
+      "unblocked": {
+        "peak_a_ph": 6.708246,
+        "min_pu": 0.94971821,
+        "nc": 0
+      },
+      "scheduled": {
+        "peak_a_ph": 4.065745,
+        "min_pu": 0.95042522,
+        "nc": 0
+      }
+    }
+  ],
+  "taps": 256,
+  "k": 1.18,
+  "conductivity": 0.0001,
+  "source": "Ádám et al. (2012), EURISGIC EURHOM 1.0, Figure 1 and Table 1",
+  "url": "https://real.mtak.hu/2957/1/EURHOM_1.0_dat.pdf",
+  "doi": "10.1556/AGeod.47.2012.4.1",
+  "pdf_sha256": "129ab97cb62a623b1fe2386101f1f28d696465e0d658f15a24dee48fb4b352ba",
+  "method": "Ottawa Gannon forcing, causal Wait FIR at the Quebec reference length. No separate European convergence claim. Ratios compare peak magnitudes and Pearson r compares minute magnitudes. Synthetic grid, split off, fixed original T3 dispatch, no local reforecast.",
+  "transfer": [
+    "Audit direction at fixed field magnitude",
+    "Verify placement against KCL redistribution",
+    "Test Mondrian tail alerting after local validation",
+    "Scale impedance with layered geology"
+  ],
+  "required": [
+    "TSO 380/400 kV meshed topology and line resistances",
+    "Substation earthing and neutral measurements",
+    "Autotransformer, offshore wind GSU and HVDC converter transformer specifications",
+    "Nordic and continental electrojet gradients and local magnetic records"
+  ]
+}
