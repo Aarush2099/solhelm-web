@@ -1,5 +1,7 @@
 # Solhelm | Geomagnetic risk research
 
+**[Open the live Solhelm platform](https://solhelm-web.pages.dev/)**
+
 Static React and TypeScript companion to the [research repository](https://github.com/Aarush2099/solhelm), [Zenodo release](https://doi.org/10.5281/zenodo.25638769) and [Python dashboard](https://solhelm.streamlit.app/).
 
 Use Node 22.12 or later. Run npm ci, npm run dev, or npm run build followed by npm run preview. Publish dist at the domain root. For offline checks run npm run verify after building with the research checkout alongside this repository.
