@@ -20,6 +20,9 @@ test("Public dossier, tour, trigger schedules and validation", async ({
     page.getByRole("button", { name, exact: true });
   const table = page.locator("table:visible").first();
   await expect(table).toBeVisible();
+  await expect(page.locator(".baseline")).toHaveCount(2);
+  await expect(page.locator(".regional tbody tr")).toHaveCount(5);
+  await expect(page.locator("#europe .assetBox")).toContainText("Quebec");
   const baseline = await table.innerText();
   await page.getByRole("button", { name: /Current-heavy/ }).click();
   expect(await table.innerText()).not.toBe(baseline);

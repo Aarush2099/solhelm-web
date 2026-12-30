@@ -1,4 +1,4 @@
-import { Europe } from "./Evidence";
+import { Europe, Regional } from "./Evidence";
 import { useState } from "react";
 type Row = Record<string, any>;
 const fmt = (x: number, n = 2) => x.toFixed(n),
@@ -283,6 +283,9 @@ export function Dossier({ d }: { d: Row }) {
     );
   return (
     <>
+      <a className="baseline" href="#europe">
+        {d.regional.badge}
+      </a>
       <div id="exposure" className="grid four kpi">
         <article>
           <small>Peak directional stress</small>
@@ -347,6 +350,9 @@ export function Dossier({ d }: { d: Row }) {
               {E} V/km · {fleet}
             </small>
           </div>
+          <a className="baseline" href="#europe">
+            {d.regional.badge}
+          </a>
           <Rose
             rows={base.filter((x: Row) => x.fleet === fleet)}
             {...{ max, buses, angle, set }}
@@ -515,6 +521,7 @@ export function Dossier({ d }: { d: Row }) {
           </p>
         </article>
       </div>
+      <Regional r={d.regional} />
       <h2>Parametric basis risk</h2>
       <div className="grid three">
         <article>

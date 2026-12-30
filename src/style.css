@@ -740,3 +740,75 @@ button:disabled {
     margin-top: 3mm;
   }
 }
+
+.baseline,
+.assetBox {
+  display: block;
+  padding: 10px 14px;
+  background: #edf5f2;
+  color: var(--navy);
+  border-left: 3px solid #0f766e;
+  margin: 10px 0;
+}
+.baseline {
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.baseline:hover {
+  text-decoration: underline;
+}
+.grid.assetBox {
+  display: grid;
+  align-items: center;
+}
+.regional {
+  margin-top: 16px;
+}
+.regional td,
+.regional th {
+  text-align: left;
+  font-family: inherit;
+  line-height: 1.45;
+}
+.regional th {
+  width: 16%;
+}
+.regional th:nth-child(3) {
+  width: 40%;
+}
+.brief .assetBox {
+  white-space: pre-line;
+}
+@media print {
+  .brief article:first-child {
+    font-size: 9.5pt;
+    line-height: 1.28;
+    padding: 2mm 1mm;
+  }
+  .brief article:first-child h1 {
+    font-size: 19pt;
+    margin: 3mm 0;
+  }
+  .brief article:first-child h3 {
+    font-size: 13pt;
+    margin: 3mm 0 1mm;
+  }
+  .brief article:first-child p {
+    margin: 1mm 0;
+  }
+  .brief article:first-child table {
+    margin: 2mm 0;
+  }
+  .brief article:first-child :is(th, td) {
+    font-size: 9pt;
+    padding: 1mm 2mm;
+  }
+  .brief article:first-child footer {
+    margin-top: 3mm;
+    padding-top: 2mm;
+  }
+  .brief .assetBox {
+    padding: 1mm 2mm;
+  }
+}

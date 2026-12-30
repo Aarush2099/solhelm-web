@@ -200,9 +200,10 @@ Promise.all([
   get("underwriting_dossier"),
   get("provenance_metrics"),
   get("eu_transferability"),
+  get("regional_benchmarks"),
 ])
-  .then(([x, evidence, eu]) => {
-    d = { ...x, evidence, eu };
+  .then(([x, evidence, eu, regional]) => {
+    d = { ...x, evidence, eu, regional };
     root.render(<App />);
   })
   .catch(() => root.render(<p>Research data unavailable. Reload to retry.</p>));

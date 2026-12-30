@@ -137,3 +137,37 @@ assert.deepEqual(
   footprints,
 );
 console.log("CSV, provenance and EU checks passed");
+
+const region = json(dir + "regional_benchmarks.json");
+assert.equal(
+  sha(read(dir + "regional_benchmarks.json")),
+  evidence.groups.regional[0].sha256,
+);
+assert.deepEqual(region.comparison, evidence.pages[0][0][2]);
+assert.equal(region.references.length, 5);
+for (const row of region.references) {
+  assert.match(row[4], /^https:\/\/doi[.]org\/10[.]/);
+  assert.match(row[3], /p[.] |Table /);
+}
+const geo = d.basis.geology;
+assert.deepEqual(
+  region.comparison.slice(1).map((row) => row.slice(1)),
+  [
+    [
+      geo.uniform_vkm,
+      d.basis.mitigation[0].gannon_peak_a_ph,
+      d.basis.mitigation.at(-1).gannon_peak_a_ph,
+    ],
+    [
+      geo.quebec_vkm,
+      geo.quebec_full.do_nothing_peak_ieff,
+      geo.quebec_full.solhelm_peak_ieff,
+    ],
+    ...eu.profiles.map((x) => [
+      x.peak_vkm,
+      x.unblocked.peak_a_ph,
+      x.scheduled.peak_a_ph,
+    ]),
+  ].map((row) => row.map((n) => n.toFixed(2))),
+);
+console.log("Regional context and brief parity verified");

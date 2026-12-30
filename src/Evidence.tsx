@@ -48,7 +48,11 @@ export function Brief({ d }: { d: Data }) {
           {page.map(([title, text, rows], j) => (
             <Fragment key={j}>
               {j > 0 && <h3>{title}</h3>}
-              <p>{linked(text)}</p>
+              <p
+                className={title === d.regional.asset ? "assetBox" : undefined}
+              >
+                {linked(text)}
+              </p>
               {rows && <Grid rows={rows} />}
             </Fragment>
           ))}
@@ -60,6 +64,41 @@ export function Brief({ d }: { d: Data }) {
     </div>
   );
 }
+export function Regional({ r }: { r: Data }) {
+  return (
+    <article className="regional">
+      <h3>Regional 1-in-100-Yr E-Field Calibration (Peer-Reviewed)</h3>
+      <p>{r.mapping}</p>
+      <table>
+        <thead>
+          <tr>
+            {[
+              "Region",
+              "Study design",
+              "Field or model input",
+              "Primary source",
+            ].map((x) => (
+              <th key={x}>{x}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {r.references.map(([area, basis, result, source, url]: string[]) => (
+            <tr key={url}>
+              <th scope="row">{area}</th>
+              <td>{basis}</td>
+              <td>{result}</td>
+              <td>
+                <a href={url}>{source}</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="note">{r.evt}</p>
+    </article>
+  );
+}
 export function Europe({ d, full = false }: { d: Data; full?: boolean }) {
   const e = d.eu;
   const g = d.basis.geology;
@@ -67,12 +106,26 @@ export function Europe({ d, full = false }: { d: Data; full?: boolean }) {
     <article id="europe">
       <small>Geology sensitivity　 /　 Ottawa Gannon replay</small>
       <h2>European transferability</h2>
+      {!full && (
+        <div className="grid two assetBox">
+          <div>
+            <small>European Asset Framing</small>
+            <h3>{d.regional.asset}</h3>
+            {d.regional.lines.map((line: string) => (
+              <p key={line}>{line}</p>
+            ))}
+          </div>
+          <div>
+            <Grid rows={d.regional.comparison} />
+          </div>
+        </div>
+      )}
       <p>
         {e.method} The reference peaks were <b>{g.uniform_vkm} V/km</b> for
         uniform {e.conductivity} S/m and <b>{g.quebec_vkm} V/km</b> for Quebec.
         A common Canadian storm cannot establish European site hazard.
       </p>
-      <Grid rows={d.evidence.pages[1][0][2]} />
+      {full && <Grid rows={d.evidence.pages[1][0][2]} />}
       <p>
         Base is unblocked. T3 follows the original trigger schedule. Local
         validation requires network, grounding, equipment and regional field
